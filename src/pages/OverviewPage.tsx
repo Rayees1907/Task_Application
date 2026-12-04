@@ -29,6 +29,7 @@ import {
   getMotivationalMessage,
 } from "@/lib/analytics";
 import {
+  diffDaysBetweenDateStrings,
   formatReadableDate,
   formatTime12h,
   getChallengeCountdown,
@@ -192,7 +193,15 @@ export const OverviewPage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className="bg-primary/20 text-primary">
                   {isBeforeStart
-                    ? "Sprint Starts Soon"
+                    ? (() => {
+                        const daysUntil = diffDaysBetweenDateStrings(
+                          todayStr,
+                          state.settings.challengeStartDate
+                        );
+                        return daysUntil === 1
+                          ? "Starts Tomorrow (Day 1)"
+                          : `Starts in ${daysUntil} Days`;
+                      })()
                     : isCompletedPeriod
                       ? "20-Day Window Complete"
                       : `Day ${currentChallengeDay} of 20`}

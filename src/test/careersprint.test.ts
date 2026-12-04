@@ -14,6 +14,7 @@ import {
   getChallengeCountdown,
   getCurrentChallengeDay,
   getDateForChallengeDay,
+  getTodayDateInTimeZone,
   timeStringToMinutes,
 } from "@/lib/date";
 import { advanceTimerBySeconds } from "@/lib/timer";
@@ -25,7 +26,7 @@ import {
   STORAGE_KEY,
 } from "@/lib/storage";
 import { exportJobsToCsv, parseJobsCsv } from "@/lib/csv";
-import { createInitialAppState } from "@/data/initialSeed";
+import { createDefaultSettings, createInitialAppState } from "@/data/initialSeed";
 import type { TimerState } from "@/types";
 
 describe("Roadmap & Timetable Seed Integrity", () => {
@@ -103,6 +104,18 @@ describe("Task Progress & Streak Calculations", () => {
 });
 
 describe("Date & Countdown Calculations", () => {
+  it("defaults challenge start date to tomorrow in IST and marks pre-start status", () => {
+    const settings = createDefaultSettings();
+    const todayIst = getTodayDateInTimeZone("Asia/Kolkata");
+    const tomorrowIst = addDaysToDateString(todayIst, 1);
+    expect(settings.challengeStartDate).toBe(tomorrowIst);
+
+    const preStart = getCurrentChallengeDay(tomorrowIst, "Asia/Kolkata");
+    expect(preStart.isBeforeStart).toBe(true);
+    expect(preStart.currentDay).toBe(1);
+    expect(preStart.daysRemaining).toBe(20);
+  });
+
   it("computes challenge day and remaining days from start date", () => {
     const now = new Date("2026-12-05T10:00:00+05:30");
     const info = getCurrentChallengeDay("2026-12-01", "Asia/Kolkata", now);

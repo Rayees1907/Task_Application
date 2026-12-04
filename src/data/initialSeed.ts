@@ -6,7 +6,7 @@ import {
   type JobCategory,
   type ProjectMilestone,
 } from "@/types";
-import { getTodayDateInTimeZone } from "@/lib/date";
+import { addDaysToDateString, getTodayDateInTimeZone } from "@/lib/date";
 import { buildRoadmapTasks, DAY_THEMES } from "./roadmapSeed";
 import { buildAllDaysTimetable } from "./timetableSeed";
 
@@ -69,7 +69,7 @@ export const DEFAULT_PROJECT_MILESTONES: ProjectMilestone[] = [
 
 export function createDefaultSettings(): AppSettings {
   return {
-    challengeStartDate: getTodayDateInTimeZone("Asia/Kolkata"),
+    challengeStartDate: addDaysToDateString(getTodayDateInTimeZone("Asia/Kolkata"), 1),
     theme: "dark",
     timeZone: "Asia/Kolkata",
     sidebarCollapsed: false,

@@ -77,6 +77,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     setActivePage,
     currentChallengeDay,
     daysRemaining,
+    isBeforeStart,
     toastMessage,
     undoLastTaskChange,
     updateSettings,
@@ -294,7 +295,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         {!collapsed && (
           <div className="border-t border-border p-3 text-xs">
             <div className="flex items-center justify-between text-muted-foreground">
-              <span>Day {currentChallengeDay} / 20</span>
+              <span>{isBeforeStart ? "Starts Tomorrow · D1" : `Day ${currentChallengeDay} / 20`}</span>
               <span className="font-mono text-[11px]">{daysRemaining}d left</span>
             </div>
           </div>
@@ -344,7 +345,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               </h1>
             </div>
             <span className="hidden sm:inline-flex items-center rounded-md border border-border bg-secondary/70 px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-              Day {currentChallengeDay} of 20
+              {isBeforeStart ? "Pre-Sprint · Day 1" : `Day ${currentChallengeDay} of 20`}
             </span>
             {!isOnline && (
               <span className="inline-flex items-center rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-400">
