@@ -1,0 +1,9 @@
+services:
+  careersprint:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: careersprint
+    ports:
+      - "8080:80"
+    restart: unless-stopped
